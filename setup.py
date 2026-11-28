@@ -7,6 +7,14 @@ try:
 except ImportError:
     from distutils.core import setup
 import ast
+import warnings
+
+warnings.warn(
+    "This project has been officially deprecated. You may want to check out "
+    "https://pypi.org/project/platformdirs/ which is a more active fork of "
+    "appdirs.",
+    DeprecationWarning,
+)
 
 
 def read(fname):
@@ -26,12 +34,15 @@ for line in read("appdirs.py").splitlines():
 setup(
     name='appdirs',
     version=version,
-    description='A small Python module for determining appropriate ' + \
-        'platform-specific dirs, e.g. a "user data dir".',
+    description=(
+        'DEPRECATED (use platformdirs instead): A small Python module for '
+        'determining appropriate platform-specific dirs, e.g. a '
+        '"user data dir".'
+    ),
     long_description=read('README.rst') + '\n' + read('CHANGES.rst'),
     python_requires='>=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*',
     classifiers=[
-        'Development Status :: 5 - Production/Stable',
+        'Development Status :: 7 - Inactive',
         'Intended Audience :: Developers',
         'License :: OSI Approved :: MIT License',
         'Operating System :: OS Independent',
